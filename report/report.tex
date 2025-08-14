@@ -1,0 +1,516 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[UTF8]{ctex}
+
+
+\lstset{
+    language = Python,
+    backgroundcolor = \color{yellow!10},    % 背景色：淡黄
+    basicstyle = \small\ttfamily,           % 基本样式 + 小号字体
+    rulesepcolor= \color{gray},             % 代码块边框颜色
+    breaklines = true,                  % 代码过长则换行
+    numbers = left,                     % 行号在左侧显示
+    numberstyle = \small,               % 行号字体
+    keywordstyle = \color{blue},            % 关键字颜色
+    commentstyle =\color{green!100},        % 注释颜色
+    stringstyle = \color{red!100},          % 字符串颜色
+    frame = shadowbox,                  % 用（带影子效果）方框框住代码块
+    showspaces = false,                 % 不显示空格
+    columns = fixed,                    % 字间距固定 
+    %escapeinside={<@}{@>}              % 特殊自定分隔符：<@可以自己加颜色@>
+    morekeywords = {as},                % 自加新的关键字（必须前后都是空格）
+    deletendkeywords = {compile}        % 删除内定关键字；删除错误标记的关键字用deletekeywords删！
+}
+
+
+\begin{document}
+    \newcommand\subtitle[1]{{\small #1}} 
+    \title{概率统计大作业 \\ \subtitle{考察不同参数下的指数分布并基于此验证中心极限定理}}
+    \author{余俊洁}
+    \date{\today}
+    \maketitle
+
+    \pagenumbering{roman}
+    {\large\tableofcontents}
+    \newpage
+    \pagenumbering{arabic}
+
+    \section{摘要}
+    在实际运用中，指数分布往往具有很重要的作用，因此，考察不同参数对指数分布的影响相当重要。本研究旨在通过利用计算机生成数据模拟的方式，对不同参数下的指数分布进行研究并通过生成多组数据验证中心极限定理，并进行标准化处理，探究其在实际运用中的重要性。并最终扩展到均匀分布进行同样模式的研究以此探寻数据参数研究的一般形式。
+    \section{研究问题介绍}
+    \subsection{任务1：使用电脑生成1000个服从参数为 \texorpdfstring{$\lambda$}{lambda}的指数分布的数据并考察不同参数的影响}
+    在统计学和概率论中，指数分布是一种重要的连续概率分布，指数分布可以用来表示独立随机事件发生的时间间隔，比如旅客进入机场的时间间隔、电话打进客服中心的时间间隔、机器的寿命等。指数分布的一个关键参数是 \texorpdfstring{$\lambda$}{lambda}，它决定了分布的概率密度函数的形状和随机变量的期望值。\texorpdfstring{$\lambda$}{lambda}的值越大，意味着事件发生的频率越高，平均时间间隔越短；反之，\texorpdfstring{$\lambda$}{lambda}值越小，事件发生的频率越低，平均时间间隔越长。
+    
+    本研究旨在通过利用计算机模拟的方式，深入探究不同的\texorpdfstring{$\lambda$}{lambda}参数对指数分布的特性的影响，我们通过在不同的\texorpdfstring{$\lambda$}{lambda}下生成1000个数据，并绘制出相应的频率直方图以及相应的拟合曲线来进行可视化呈现，以此验证不同的\texorpdfstring{$\lambda$}{lambda}对应的概率密度函数的曲线变化趋势，以及验证\texorpdfstring{$\lambda$}{lambda}值对于期望的影响。
+    \subsection{任务2：使用电脑生成1000组（每组1000个）服从参数为\texorpdfstring{$\lambda$}{lambda}的指数分布的数据，并探究每组数据均值满足的关系进而验证中心极限定理}
+    我们知道，根据中心极限定理，当样本量足够大时，无论总体的原始分布形态如何，样本均值的分布都将趋近于正态分布。在本研究中，我们将通过生成1000组每组1000个的服从指数分布的随机数，并计算每组数据的均值，来验证中心极限定理，同样，我们会以图像的形式进行可视化呈现。
+
+    既然在任务1中我们讨论了\texorpdfstring{$\lambda$}{lambda}不同的影响，在这里，我们很自然地想要取考察不同\texorpdfstring{$\lambda$}{lambda}带来的影响，因此我将同样通过可视化的方法来直观地展示不同参数之间的区别。
+    \subsection{任务3：在任务2的基础上，将得到的每组数据的均值进行标准化后绘制出相应的频率直方图}
+    根据中心极限定理，我们发现任务2当中的随机变量$U_i$所服从的分布，满足
+    $$
+    U_i \sim N(\frac{1}{\lambda},\frac{1}{1000*\lambda^2})
+    $$
+    因此，我们接着对其进行标准化：
+    $$
+    V_i = \frac{\sum_{j=1}^{1000} X_{ij} - \frac{1000}{\lambda}}{\sqrt{\frac{1000}{\lambda^2}}}
+    $$
+    因此我们有：
+    $V_i \sim N(0,1)$
+    \\
+    进而绘制出$V_1,V_2,\dots,V_{1000}$的频率直方图，以此进行可视化呈现。
+    \subsection{扩展任务：使用均匀分布进行问题的讨论}
+    此问题的研究思路可以扩展到更多的分布上，考虑到均匀分布在采样和量化误差上的重要运用，此处我们选择均匀分布进行同样步骤的研究。
+    
+    通过选择不同的区间$[a,b]$，生成1000个随机数进行模拟，并进行可视化分析。再生成1000组（每组1000个）服从对应区间的均匀分布的数据，进而探究不同参数$a,b$的影响，验证均匀分布的均值，方差，大数定律以及中心极限定理。
+    
+    最后，利用
+    $$
+    V_i = \frac{\sum_{j=1}^{1000} X_{ij} - \frac{a+b}{2} 1000}{\sqrt{\frac{1000(b-a)^2}{12}}}
+    $$
+    对$U$进行标准化得到服从标准正态分布的随机变量$V$，绘制出对应的频率直方图并进行可视化呈现。
+    \newpage
+    \section{解决问题的方法}
+    \begin{itemize}
+        \item 数据生成：利用numpy中的exponential函数对$\lambda = 0.5,1,2,5$各生成1000个随机数据
+        \item 可视化呈现：利用pyplot绘每个$\lambda$下的频率直方图，再利用scipy中的expon绘制出理论的指数分布曲线进行对比
+        \item 关系探究：
+        \begin{itemize}
+            \item 对照研究：对比不同参数下的曲线的特征的不同
+            \item 假设验证：提前预测曲线趋势以及特征点，用实验进行验证并解释实验结果
+            \item 定理验证：利用数据对指数分布的性质，大数定律以及中心极限定理进行验证
+        \end{itemize}
+        \item 现象解释：利用所学的知识对所观测到的现象进行分析
+        \item 数学模型：指数分布，正态分布，中心极限定理
+        \item 公式：
+        \begin{itemize}
+            \item 当$X \sim E(\lambda)$：
+            \begin{itemize}
+                \item X的密度函数为：$f(x) = 
+                \begin{cases}
+                    \lambda e^{-\lambda x} & x \geq 0 \\
+                    0 & x < 0
+                \end{cases}$
+                \item X的分布函数为： $F(x) = 
+                \begin{cases}
+                    1-e^{-\lambda x} & x \geq 0\\
+                    0 & x< 0
+                \end{cases}$
+                \item $E(x) = \frac{1}{\lambda}$, $D(x) = \frac{1}{\lambda^2}$
+            \end{itemize}
+            \item 当$ X \sim N(\mu , \sigma^2)$：
+            \begin{itemize}
+                \item X的密度函数为：$f(x) = \frac{1}{\sqrt{2\pi} \sigma} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$
+                \item 标准化： $\frac{X-\mu}{\sigma} \sim N(0,1)$
+            \end{itemize}
+            \item 对于$U_i = \frac{1}{1000} \sum_{j=1}^{1000} X_{ij}$，有：$E(U_i) = \frac{1}{\lambda}$, $D(x) = \frac{1}{1000\lambda^2}$\\
+            由中心极限定理：$U_i \sim N(\frac{1}{\lambda},\frac{1}{1000\lambda^2})$
+        \end{itemize}
+    \end{itemize}
+
+    \newpage
+    \section{结论及分析}
+    \subsection{任务1}
+    我们使用numpy分别在 $\lambda$取$0.5,1,2,5$下生成了1000个数据，并绘制图像如下：
+    \begin{figure}[H]
+        \centering
+        \subfigure[$\lambda = 0.5$]{
+        \includegraphics[scale=0.2]{exp_distribution_results/exponential_distribution_lambda_0.5.png}
+        }
+        \quad
+        \subfigure[$\lambda = 1$]{
+        \includegraphics[scale=0.2]{exp_distribution_results/exponential_distribution_lambda_1.png}
+        }
+        \quad
+        \subfigure[$\lambda = 2$]{
+        \includegraphics[scale=0.2]{exp_distribution_results/exponential_distribution_lambda_2.png}
+        }
+        \quad
+        \subfigure[$\lambda = 5$]{
+        \includegraphics[scale=0.2]{exp_distribution_results/exponential_distribution_lambda_5.png}
+        }
+        \caption{随机生成的1000个服从参数为$\lambda$的指数分布的数据的频率直方图}
+    \end{figure}
+    
+    由于上述的图像的横纵坐标的尺度不同，因此我们并不能很明显地对比出不同参数的影响，因而我将四个指数分布的图像放在了一张图内，如下所示：
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.45]{exp_distribution_results/exponential_distribution.png}
+        \caption{不同$\lambda$参数下的数据的频率直方对比图}
+    \end{figure}
+
+    在上图中，绘制的曲线为理论的指数分布曲线，我们可以看到，所得到的频率直方图能够被理论曲线很好地拟合，可验证大数定律的正确性。同时，我们发现：$\lambda = 5$时曲线的变化是最陡峭的，当$\lambda$参数不断减小，曲线的变化也在不断变得平缓，这与$X$的密度函数 $f(x) = \lambda e^{-\lambda x}, x \geq 0$也是吻合的。而在此图中，我们暂时还不能明确地看出不同$\lambda$下的期望值与方差值的关系，在任务2中，我们利用中心极限定理，将会得到相应的结论。
+    \subsection{任务2}
+    在任务2中，我们生成了1000组每组1000个的服从不同参数$\lambda$指数分布的随机数，让$$U_i = \frac{1}{1000} \sum_{j=1}^{1000} X_{ij}$$
+
+    因而有中心极限定理： $U \sim N(\frac{1}{\lambda},\frac{1}{1000\lambda^2})$，我们绘制出不同$\lambda$下$U_1,U_2,\\\dots,U_{1000}$的频率直方图，如下所示：
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.45]{exp_distribution_results/U_distribution_subplots.png}
+        \caption{不同$\lambda$参数下的$U_i$的频率直方图}
+    \end{figure}
+    
+    首先，我们可以发现标准的正态分布曲线与$U_i$的频率直方图的吻合效果相当的不错，这也再一次验证了大数定律以及中心极限定理的正确性。对于不同的参数$\lambda$得到的$U_i$，我们此时也可以很清楚的验证出来$E(U) = \frac{1}{\lambda}$，也进而可以验证服从指数分布的随机变量的期望为$\frac{1}{\lambda}$.而对于方差，我们仔细观察图像也会发现$\lambda$的值越大，频率直方图或是拟合曲线也更为集中，因此方差也更小，虽然我们没有直接得出方差为$\frac{1}{1000\lambda}$的结论，但是通过曲线得到的方差的随$\lambda$变化的性质是符合应有的结论的。
+
+    同样的，为了突出它们之间的区别，我将各个$\lambda$对应的图像放置在同一图像上：
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.45]{exp_distribution_results/U_distribution.png}
+        \caption{不同$\lambda$参数下的$U_i$的频率直方对比图}
+    \end{figure}
+    
+    这样，我们便更直观地看出了参数$\lambda$对于分布的影响，也更为直观地证明了我们上述对于期望与方差的论述。
+    \subsection{任务3}
+    在任务2的基础上，我们将得到的随机变量$U$进行标准化：$$V_i = \frac{\sum_{j=1}^{1000} X_{ij} - \frac{1000}{\lambda}}{\sqrt{\frac{1000}{\lambda^2}}}$$
+    
+    因此我们会有：$V \sim N(0,1)$，这样，如若得到的图像真的为标准正态分布，那其实也就证明了之前没能说明的$D(U) = \frac{1}{1000\lambda^2}$，进而说明了指数分布的方差为$\frac{1}{\lambda^2}$.
+
+    得到的图像如下所示：
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.45]{exp_distribution_results/V_distribution_with_fit_subplots.png}
+        \caption{不同$\lambda$参数下的$V_i$的频率直方图}
+    \end{figure}
+
+    明显地，经过标准化之后，得到的频率直方图与标准正态分布的曲线十分吻合，符合我们的预期。
+    \newpage
+    \section{展望:基于均匀分布对上述问题的探究}
+    \subsection{任务1：生成1000个服从参数为\texorpdfstring{$[a,b]$}{[a,b]}的均匀分布的随机数进行模拟}
+    我们选择$[0,1],[0,5],[0,10],[10,20]$共四个区间进行研究，得到下面的图像：
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.45]{uniform_distribution_results/task1.png}
+        \caption{不同区间$[a,b]$下的数据的频率直方图}
+    \end{figure}
+    可见所生成的数据的分布与拟合线吻合得很不错，从而验证了大数定律的正确性
+    \subsection{任务2：生成1000组（每组1000个）不同参数的数据并绘制\texorpdfstring{$U_i$}{Ui}对应的频率直方图}
+    与之前的操作相同，根据中心极限定理，我们将得到：$U \sim N(\frac{a+b}{2},\frac{(b-a)^2}{12000})$，我们绘制不同的$[a,b]$下的$U_1,U_2,\dots,U_{1000}$的频率直方图，如下所示：
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.45]{uniform_distribution_results/task2.png}
+        \caption{不同区间$[a,b]$下的$U_i$的频率直方图}
+    \end{figure}
+    观察图像，我们会发现$E(U) = \frac{a+b}{2}$,符合均匀分布的特性，同时我们也会发现当区间$[a,b]$的长度增加时，频率直方图的集中程度也明显下降，对于区间$[0,1]$图像的集中程度最高，而对于区间$[0,10],[10,20]$，它们的长度是一样的，因此图中显示的聚集程度也是基本一致的，这也符合了我们对于均匀分布的认知。同时，图像也再次验证了中心极限定理。
+    \subsection{任务3：对随机变量\texorpdfstring{$U$}{U}进行标准化得到服从标准正态分布的随机变量\texorpdfstring{$V$}{V}并绘制对应的频率直方图}
+    在任务2的基础上，我们将得到的随机变量$U$进行标准化：
+    $$
+    V_i = \frac{\sum_{j=1}^{1000} X_{ij} - \frac{a+b}{2} 1000}{\sqrt{\frac{1000(b-a)^2}{12}}}
+    $$
+    因此我们会有：$V \sim N(0,1)$，这样，如若得到的图像真的为标准正态分布，那其实也就证明了$D(U) = \frac{(b-a)^2}{12000}$，进而说明了均匀分布的方差为$\frac{(b-a)^2}{12}$.
+
+    得到的图像如下所示：
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.45]{uniform_distribution_results/task3.png}
+        \caption{不同区间$[a,b]$下的$V_i$的频率直方图}
+    \end{figure}
+    得到的频率直方图与标准正态分布的曲线十分吻合，符合我们的预期。
+    \newpage
+    \section{代码}
+    \subsection{任务1}
+    \begin{lstlisting}
+    # 定义生成指数分布数据的函数
+def generate_exponential_data(lam, size=1000):
+    return np.random.exponential(1/lam, size)
+
+lambda_values = [0.5, 1, 2, 5]
+
+import os
+if not os.path.exists('exp_distribution_results'):
+    os.makedirs('exp_distribution_results')
+
+plt.figure(figsize=(12, 8))
+
+hist_colors = ['cyan', 'yellow', 'darkorange', 'magenta']  # 直方图的颜色
+fit_colors = ['darkcyan', 'goldenrod','firebrick', 'darkviolet',]  # 拟合曲线的颜色
+
+for i, lam in enumerate(lambda_values):
+    data = generate_exponential_data(lam)
+    
+    plt.hist(data, bins=30, density=True, alpha=0.6, label=f'λ = {lam} (Data)', 
+                color=hist_colors[i], edgecolor='black')
+    x = np.linspace(0, np.max(data), 1000)
+    plt.plot(x, expon.pdf(x, scale=1/lam), label=f'Theoretical λ = {lam}', 
+                linestyle='-', color=fit_colors[i], linewidth=2)
+
+plt.legend(title="Parameter λ", loc="upper right")
+plt.title("Exponential Distribution for Different λ Values")
+plt.xlabel("Value")
+plt.ylabel("Density")
+
+plt.tight_layout()
+plt.savefig('exp_distribution_results/exponential_distribution.png')
+plt.show()
+
+# 保存数据
+for lam in lambda_values:
+    data = generate_exponential_data(lam)
+    np.savetxt(f'exp_distribution_results/exponential_data_lambda_{lam}.txt', data)
+for i, lam in enumerate(lambda_values):
+data = generate_exponential_data(lam)
+
+plt.figure(figsize=(12, 8))
+
+plt.hist(data, bins=30, density=True, alpha=0.6, label=f'λ = {lam} (Data)', 
+            color=hist_colors[i], edgecolor='black')
+
+x = np.linspace(0, np.max(data), 1000)
+plt.plot(x, expon.pdf(x, scale=1/lam), label=f'Theoretical λ = {lam}', 
+            linestyle='-', color=fit_colors[i], linewidth=2)
+
+plt.title(f"Exponential Distribution for λ = {lam}")
+plt.xlabel("Value")
+plt.ylabel("Density")
+plt.legend(title="Parameter λ")
+
+# 保存图像到文件
+plt.tight_layout()
+plt.savefig(f'exp_distribution_results/exponential_distribution_lambda_{lam}.png')
+plt.close()
+    \end{lstlisting}
+    \subsection{任务2}
+    \begin{lstlisting}
+def generate_exponential_data(lam, size=1000, num_groups=1000):
+    return np.random.exponential(1/lam, size=(num_groups, size))
+
+lambda_values = [0.5, 1, 2, 5]
+num_groups = 1000
+group_size = 1000
+
+plt.figure(figsize=(12, 8))
+
+hist_colors = ['cyan', 'yellow', 'darkorange', 'magenta']  # 直方图的颜色
+fit_colors = ['darkcyan', 'goldenrod','firebrick', 'darkviolet']  # 拟合曲线的颜色
+
+for i, lam in enumerate(lambda_values):
+    data = generate_exponential_data(lam, size=group_size, num_groups=num_groups)
+
+    U = np.mean(data, axis=1)
+
+    plt.hist(U, bins=30, density=True, alpha=0.6, label=f'λ = {lam} (U)', 
+                color=hist_colors[i], edgecolor='black')
+
+    x = np.linspace(0, np.max(U), 1000)
+    mean_U = 1 / lam  
+    std_U = (1 / lam) / np.sqrt(group_size) 
+    plt.plot(x, 1/(std_U * np.sqrt(2 * np.pi)) * np.exp(-(x - mean_U)**2 / (2 * std_U**2)),
+                label=f'Theoretical Normal (λ = {lam})', linestyle='-', color=fit_colors[i], linewidth=2)
+
+    plt.legend(title="Parameter λ", loc="upper right")
+    plt.title("Distribution of U_i for Different λ Values")
+    plt.xlabel("U_i")
+    plt.ylabel("Density")
+
+    plt.tight_layout()
+    plt.savefig('exp_distribution_results/U_distribution.png')
+    plt.show()
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))  # 创建2x2的子图
+
+for i, lam in enumerate(lambda_values):
+
+    ax = axes[i // 2, i % 2]
+
+    data = generate_exponential_data(lam, size=group_size, num_groups=num_groups)
+
+    U = np.mean(data, axis=1)
+
+    ax.hist(U, bins=30, density=True, alpha=0.6, label=f'λ = {lam} (U)', 
+            color=hist_colors[i], edgecolor='black')
+
+    mean_U = 1 / lam 
+    std_U = (1 / lam) / np.sqrt(group_size)
+
+    x_min = mean_U - 4 * std_U
+    x_max = mean_U + 4 * std_U
+    x = np.linspace(x_min, x_max, 1000) 
+    
+    ax.plot(x, 1/(std_U * np.sqrt(2 * np.pi)) * np.exp(-(x - mean_U)**2 / (2 * std_U**2)),
+            label=f'Theoretical Normal (λ = {lam})', linestyle='-', color=fit_colors[i], linewidth=2)
+
+    ax.set_title(f"Distribution of $U_i$ for λ = {lam}")
+    ax.set_xlabel("$U_i$")
+    ax.set_ylabel("Density")
+    ax.legend()
+
+plt.tight_layout()
+
+plt.savefig('exp_distribution_results/U_distribution_subplots.png')
+plt.show()
+    \end{lstlisting}
+    \subsection{任务3}
+    \begin{lstlisting}
+def generate_exponential_data(lam, size=1000, num_groups=1000):
+    return np.random.exponential(1/lam, size=(num_groups, size))
+
+lambda_values = [0.5, 1, 2, 5]
+num_groups = 1000
+group_size = 1000
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+
+hist_colors = ['cyan', 'yellow', 'darkorange', 'magenta']  # 直方图的颜色
+fit_colors = ['darkcyan', 'goldenrod','firebrick', 'darkviolet']  # 拟合曲线的颜色
+
+for i, lam in enumerate(lambda_values):
+    ax = axes[i // 2, i % 2]
+
+    data = generate_exponential_data(lam, size=group_size, num_groups=num_groups)
+    
+    sums = np.sum(data, axis=1) 
+    V = (sums - group_size / lam) / np.sqrt(group_size / lam**2)
+
+    ax.hist(V, bins=30, density=True, alpha=0.6, label=f'λ = {lam} (V)', 
+            color=hist_colors[i], edgecolor='black')
+
+    mean_U, std_U = norm.fit(V)
+
+    x_min = mean_U - 4 * std_U
+    x_max = mean_U + 4 * std_U
+    x = np.linspace(x_min, x_max, 1000)
+    
+    ax.plot(x, 1/(std_U * np.sqrt(2 * np.pi)) * np.exp(-(x - mean_U)**2 / (2 * std_U**2)),
+            label=f'Theoretical Normal (λ = {lam})', linestyle='-', color=fit_colors[i], linewidth=2)
+
+    ax.set_title(f"Distribution of $V_i$ for λ = {lam}")
+    ax.set_xlabel("$V_i$")
+    ax.set_ylabel("Density")
+    ax.legend()
+
+plt.tight_layout()
+
+plt.savefig('exp_distribution_results/V_distribution_with_fit_subplots.png')
+plt.show()
+    \end{lstlisting}
+    \subsection{扩展}
+    \begin{lstlisting}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+import os
+if not os.path.exists('uniform_distribution_results'):
+    os.makedirs('uniform_distribution_results')
+
+# 定义区间和对应的颜色
+intervals = [(0, 1), (0, 5), (0, 10), (10, 20)]
+hist_colors = ['cyan', 'yellow', 'darkorange', 'magenta']  # 直方图的颜色
+fit_colors = ['darkcyan', 'goldenrod', 'firebrick', 'darkviolet']  # 拟合曲线的颜色
+
+# 生成均匀分布的随机数
+def generate_uniform_random_numbers(a, b, size=1000):
+    return np.random.uniform(a, b, size)
+
+# 绘制直方图及拟合线
+def plot_histogram_with_fit(data, a, b, hist_color, fit_color):
+    # 绘制直方图
+    plt.hist(data, bins=30, edgecolor='black', alpha=0.7, color=hist_color, density=True)
+    
+    # 拟合线（均匀分布的PDF）
+    x = np.linspace(a, b, 1000)
+    pdf = np.ones_like(x) / (b - a)
+    plt.plot(x, pdf, color=fit_color, lw=2, label=f'Fit [{a},{b}]')
+
+    plt.title(f"Uniform Distribution in [{a}, {b}] with Fit Line")
+    plt.xlabel("Value")
+    plt.ylabel("Density")
+    plt.grid(True)
+
+# 绘制直方图及正态分布拟合曲线
+def plot_histogram_with_normal_fit(data, hist_color, fit_color,a ,b):
+    # 绘制直方图
+    plt.hist(data, bins=30, edgecolor='black', alpha=0.7, color=hist_color, density=True)
+    
+    mean, std = np.mean(data), np.std(data)
+    
+    # 绘制正态分布的拟合曲线
+    x = np.linspace(min(data), max(data), 1000)
+    pdf = norm.pdf(x, mean, std)
+    plt.plot(x, pdf, color=fit_color, lw=2, label=f'Normal Fit ($\mu={mean:.2f}$, $\sigma={std:.2f}$)')
+
+    plt.title(f"U under interval [{a}, {b}] with Normal Fit Line")
+    plt.xlabel("U")
+    plt.ylabel("Density")
+    plt.grid(True)
+
+def task_1(intervals, hist_colors, fit_colors):
+    plt.figure(figsize=(12, 10))
+
+    for i, (a, b) in enumerate(intervals):
+        data = generate_uniform_random_numbers(a, b)
+        plt.subplot(2, 2, i + 1)
+        plot_histogram_with_fit(data, a, b, hist_colors[i], fit_colors[i])
+
+    plt.tight_layout()
+    plt.savefig('uniform_distribution_results/task1.png')
+    plt.show()
+
+def task_2(intervals, hist_colors, fit_colors):
+    def generate_multiple_groups(a, b, groups=1000, size=1000):
+        data = np.random.uniform(a, b, (groups, size))
+        u_values = np.mean(data, axis=1)
+        return u_values
+
+    plt.figure(figsize=(12, 10))
+
+    for i, (a, b) in enumerate(intervals):
+        u_values = generate_multiple_groups(a, b)
+        plt.subplot(2, 2, i + 1)
+        plot_histogram_with_normal_fit(u_values, hist_colors[i], fit_colors[i],a ,b)
+
+    plt.tight_layout()
+    plt.savefig('uniform_distribution_results/task2.png')
+    plt.show()
+
+def task_3(intervals, hist_colors, fit_colors):
+    def generate_multiple_groups(a, b, groups=1000, size=1000):
+        data = np.random.uniform(a, b, (groups, size))
+        u_values = np.mean(data, axis=1)
+        return u_values
+    
+    def standardize_to_normal(u_values):
+        mean_u = np.mean(u_values)
+        std_u = np.std(u_values)
+        v_values = (u_values - mean_u) / std_u
+        return v_values
+
+    def plot_v_histogram(v_values, hist_color, fit_color,a ,b):
+        plt.hist(v_values, bins=30, edgecolor='black', alpha=0.7, color=hist_color, density=True)
+        x = np.linspace(-4, 4, 1000)
+        pdf = (1 / np.sqrt(2 * np.pi)) * np.exp(-0.5 * x ** 2)
+        plt.plot(x, pdf, color=fit_color, lw=2, label='Fit (Standard Normal)')
+
+        plt.title(f"Standard Normal Distribution under interval [{a}, {b}] with Fit Line")
+        plt.xlabel("V")
+        plt.ylabel("Density")
+        plt.grid(True)
+
+    plt.figure(figsize=(12, 10))
+
+    for i, (a, b) in enumerate(intervals):
+        u_values = generate_multiple_groups(a, b)
+        v_values = standardize_to_normal(u_values)
+        plt.subplot(2, 2, i + 1)
+        plot_v_histogram(v_values, hist_colors[i], fit_colors[i], a, b)
+
+    plt.tight_layout()
+    plt.savefig('uniform_distribution_results/task3.png')
+    plt.show()
+
+task_1(intervals, hist_colors, fit_colors)
+task_2(intervals, hist_colors, fit_colors)
+task_3(intervals, hist_colors, fit_colors)
+    \end{lstlisting}
+    \section{参考文献}
+    \begin{itemize}
+        \item 数学百科：指数分布的应用词条，http://www.shuxueji.com/w/1274
+    \end{itemize}
+\end{document}

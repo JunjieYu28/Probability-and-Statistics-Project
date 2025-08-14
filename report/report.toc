@@ -1,0 +1,21 @@
+\contentsline {section}{\numberline {1}摘要}{1}{section.1}%
+\contentsline {section}{\numberline {2}研究问题介绍}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}任务1：使用电脑生成1000个服从参数为 $\lambda $的指数分布的数据并考察不同参数的影响}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}任务2：使用电脑生成1000组（每组1000个）服从参数为$\lambda $的指数分布的数据，并探究每组数据均值满足的关系进而验证中心极限定理}{1}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}任务3：在任务2的基础上，将得到的每组数据的均值进行标准化后绘制出相应的频率直方图}{2}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}扩展任务：使用均匀分布进行问题的讨论}{2}{subsection.2.4}%
+\contentsline {section}{\numberline {3}解决问题的方法}{3}{section.3}%
+\contentsline {section}{\numberline {4}结论及分析}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}任务1}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}任务2}{5}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}任务3}{7}{subsection.4.3}%
+\contentsline {section}{\numberline {5}展望:基于均匀分布对上述问题的探究}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}任务1：生成1000个服从参数为$[a,b]$的均匀分布的随机数进行模拟}{9}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}任务2：生成1000组（每组1000个）不同参数的数据并绘制$U_i$对应的频率直方图}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}任务3：对随机变量$U$进行标准化得到服从标准正态分布的随机变量$V$并绘制对应的频率直方图}{11}{subsection.5.3}%
+\contentsline {section}{\numberline {6}代码}{12}{section.6}%
+\contentsline {subsection}{\numberline {6.1}任务1}{12}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}任务2}{14}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}任务3}{16}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}扩展}{18}{subsection.6.4}%
+\contentsline {section}{\numberline {7}参考文献}{22}{section.7}%
